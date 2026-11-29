@@ -48,6 +48,15 @@ describe('piItems', () => {
     ])).toEqual([{ kind: 'text', role: 'user', chars: 9 }, { kind: 'text', role: 'user', chars: 6 }])
   })
 
+  test('a summary without a string summary adds nothing', () => {
+    expect(piItems([
+      { role: 'compactionSummary' },
+      { role: 'compactionSummary', summary: 42 },
+      { role: 'branchSummary', summary: null },
+      { role: 'branchSummary', summary: '' },
+    ])).toEqual([])
+  })
+
   test('bashExecution counts as a bash result with its command unless excluded', () => {
     expect(piItems([
       { role: 'bashExecution', command: 'rg foo', output: 'hits', exitCode: 0, cancelled: false, truncated: false, timestamp: 1 },
