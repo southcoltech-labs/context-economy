@@ -5,6 +5,7 @@ A band above the prompt shows what fills the context window. Claude Code plugin 
 ## What it does
 
 - Draws one stacked bar of the window by category: the static prefix (System, Tool defs, MCP, Agent defs, AGENTS.md, Skills), then User prompt, Replies, Tool in, Tool out, Reads and Other, then Free and the autocompact Buffer.
+- Counts the text of a compaction or branch summary as User prompt, so that row can grow after a compaction or branch.
 - Draws the static prefix solid (`█`), the changing conversation dotted (`▓`) and unused space (free, buffer) light (`░`), and marks where the prefix ends with `┃`, so you see how much of each request is the fixed prefix. The header gives its size (`prefix 37.6k`).
 - Sorts the conversation rows biggest first. Free and Buffer stay at the right; `│` marks where autocompact starts.
 - Splits messages into rows from their sizes. The total and the fixed rows (System, Tool defs, …) come from the engine; the split of Messages into User prompt, Replies, Tool in, Tool out, Reads and Writes is estimated from character counts, so a dim italic footer under the legend always says `distribution est.`. When the breakdown is older than the latest turn it adds `- updated N turns ago`.

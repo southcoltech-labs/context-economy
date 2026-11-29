@@ -22,6 +22,12 @@ const assistantWithCalls = {
   ],
 }
 
+test('user-role text counts as prompt, including summary-shaped text', () => {
+  const items = toItems([{ role: 'user', text: 'This session is being continued from a previous conversation. Summary: ...', toolUses: [] }])
+  expect(items).toEqual([{ kind: 'text', chars: 'This session is being continued from a previous conversation. Summary: ...'.length, role: 'user' }])
+  expect(classify(items[0]!)).toBe('prompt')
+})
+
 const userWithResults = {
   role: 'user',
   text: 'question',
