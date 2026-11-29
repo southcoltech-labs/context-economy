@@ -7,6 +7,8 @@ Plugins for Claude Code and extensions for Pi that cut context cost, and show wh
 | [tool-gateway](plugins/tool-gateway/) | Rewrites shell commands through a verified RTK executable and keeps a metadata-only ledger of tool calls | Yes | Yes |
 | [context-bar](plugins/context-bar/) | A band above the prompt that shows what fills the context window, by category. Display only: it runs nothing, writes nothing and sends nothing | Yes | Yes |
 
+![context-bar: what fills the context window by category, with a trend of the last 30 minutes](docs/images/context-bar-sample.png)
+
 It starts no network connection or model call of its own. See [SECURITY.md](SECURITY.md) for what it reads, writes and runs, and what stays on disk.
 
 **Status:** `v0.1.2` is the first public release. See [Releases and tags](#releases-and-tags) for which version to install.
